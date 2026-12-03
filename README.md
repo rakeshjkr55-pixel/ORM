@@ -26,42 +26,121 @@ Enter the code for admin.py and models.py
 Execute Django admin and create details for 10 books
 
 ## PROGRAM
-models.py
+from django.db import models
 
-from django.db import models 
+class Product(models.Model):
+    sno = models.IntegerField()
+    product_name = models.CharField(max_length=100)
+    product_type = models.CharField(max_length=100)
+    price = models.IntegerField()
+    year = models.IntegerField()
 
-from django.contrib import admin
+    def __str__(self):
+        return self.product_name
+        from django.contrib import admin
+from .models import Product
 
-class amazon_DB (models.Model):
+admin.site.register(Product)
 
-     Product_name=models.CharField(max_length=20)
-     
-     S_no=models.IntegerField (primary_key=True)
-     
-     Product_type=models.CharField(max_length=20)
-     
-     Price=models.CharField(max_length=20)
-     
-     Year=models.IntegerField()
-     
-class amazon_DBAdmin(admin.ModelAdmin):
+from django.shortcuts import render
+from .models import Product
 
-     list_display=["Product_name","S_no","Product_type","Price","Year"]
-     
+def home(request):
+    products = Product.objects.all()
+    return render(request, 'amazon/home.html',
+                  {'products': products})
+                  from django.urls import path
+from . import views
 
-admin.py
+urlpatterns = [
+    path('', views.home, name='home'),
+]from django.contrib import admin
+from django.urls import path, include
 
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('amazon.urls')),
+]
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Amazon - Online Shopping</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #e3e6e6;
+        }
+        header {
+            background: #131921;
+            color: white;
+            padding: 18px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+        nav {
+            background: #232f3e;
+            color: white;
+            padding: 12px;
+        }
+        h2 {
+            margin: 20px;
+        }
+        .products {
+            display: grid;
+            grid-template-columns:
+            repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .product {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .product h3 {
+            color: #007185;
+        }
+        .price {
+            color: #b12704;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
 
-from django.contrib import admin
+<header>amazon.in</header>
 
-from .models import amazon_DB,amazon_DBAdmin
+<nav>
+    Today's Deals | Customer Service |
+    Electronics | Fashion | Home
+</nav>
 
-admin.site.register(amazon_DB,amazon_DBAdmin)
+<h2>Welcome to Amazon Shopping</h2>
+
+<div class="products">
+    {% for product in products %}
+    <div class="product">
+        <h3>{{ product.product_name }}</h3>
+        <p>Product Type: {{ product.product_type }}</p>
+        <p class="price">₹{{ product.price }}</p>
+        <p>Year: {{ product.year }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
+'amazon',
+'food',
 
 
 
 ## OUTPUT
-<img width="1913" height="975" alt="image" src="https://github.com/user-attachments/assets/2cffafb0-7c22-4527-b890-54af0be2d520" />
+<img width="1917" height="695" alt="Screenshot 2026-12-03 191825" src="https://github.com/user-attachments/assets/c0520d74-c09c-45af-8f98-28d5434fd160" />
+
 
 
 ## RESULT
