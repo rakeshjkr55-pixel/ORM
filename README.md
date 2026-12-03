@@ -28,43 +28,75 @@ Execute Django admin and create details for 10 books
 ## PROGRAM
 from django.db import models
 
-class Product(models.Model):
-    sno = models.IntegerField()
+class Product(models.Model): 
+    sno = models.IntegerField() 
+    
     product_name = models.CharField(max_length=100)
-    product_type = models.CharField(max_length=100)
+    
+    product_type = models.CharField(max_length=100) 
+    
     price = models.IntegerField()
+    
     year = models.IntegerField()
+    
 
     def __str__(self):
+    
         return self.product_name
+        
         from django.contrib import admin
+        
 from .models import Product
+
 
 admin.site.register(Product)
 
+
 from django.shortcuts import render
+
 from .models import Product
 
+
 def home(request):
+
     products = Product.objects.all()
+    
     return render(request, 'amazon/home.html',
+    
                   {'products': products})
+                  
                   from django.urls import path
+                  
 from . import views
 
-urlpatterns = [
-    path('', views.home, name='home'),
-]from django.contrib import admin
-from django.urls import path, include
 
 urlpatterns = [
+
+    path('', views.home, name='home'),
+    
+]from django.contrib import admin
+
+from django.urls import path, include
+
+
+
+urlpatterns = [
+
     path('admin/', admin.site.urls),
+    
     path('', include('amazon.urls')),
+
+    
 ]
+
 <!DOCTYPE html>
+
 <html>
+    
 <head>
+    
     <title>Amazon - Online Shopping</title>
+    
     <style>
         body {
             margin: 0;
